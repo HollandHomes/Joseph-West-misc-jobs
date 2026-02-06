@@ -11,10 +11,23 @@
         .signature-pad { border: 2px dashed #cbd5e1; background: #fff; touch-action: none; cursor: crosshair; }
         .option-card { transition: all 0.2s ease; border: 2px solid transparent; }
         .option-card.selected { border-color: #0f172a; background-color: #ffffff; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        
+        /* Signature print handling */
+        #signature-image { display: none; width: 100%; max-height: 200px; object-fit: contain; }
+
         @media print { 
-            .no-print { display: none; }
-            .option-card { border: none !important; background: #f8fafc !important; }
+            body { background-color: white; padding: 0; }
+            .no-print { display: none !important; }
+            .option-card { border: none !important; background: #f8fafc !important; page-break-inside: avoid; }
             .option-card:not(.selected) { display: none; }
+            .max-w-4xl { box-shadow: none; border: none; width: 100%; max-width: 100%; }
+            
+            /* Hide canvas, show static image in print */
+            #signature-pad { display: none; }
+            #signature-image { display: block; }
+            
+            /* Ensure colors print */
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
 </head>
@@ -24,7 +37,7 @@
         <div class="bg-slate-900 text-white p-8">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                    <h1 class="text-3xl font-bold tracking-tight">Holland Family Home Services, Inc.</h1>
+                    <h1 class="text-3xl font-bold tracking-tight text-white">Holland Family Home Services, Inc.</h1>
                     <p class="text-slate-400 mt-1">Quality Craftsmanship & Home Care</p>
                 </div>
                 <div class="text-right">
@@ -75,7 +88,7 @@
                                 <li>Remove Honeysuckle bush and vine.</li>
                                 <li><strong>Debris:</strong> Disposed of in the woods adjacent to the property.</li>
                             </ul>
-                            <p class="mt-4 text-sm">
+                            <p class="mt-4 text-sm no-print">
                                 <a href="https://photos.app.goo.gl/hhUk3YYkKF3QScCw8" target="_blank" class="text-blue-600 hover:underline font-semibold flex items-center gap-1">
                                     View Reference Photo →
                                 </a>
@@ -132,17 +145,20 @@
                     <p class="text-slate-400 font-semibold uppercase tracking-widest text-sm">Selected Project Total</p>
                     <p class="text-xs text-slate-500 mt-1">Total based on selected options above.</p>
                 </div>
-                <div class="text-4xl font-bold" id="grand-total">$2,401.11</div>
+                <div class="text-4xl font-bold text-white" id="grand-total">$2,401.11</div>
             </div>
 
-            <!-- Signature Pad Section -->
-            <div class="space-y-4 no-print" id="signatureSection">
+            <!-- Signature Section (Visible in Print) -->
+            <div class="space-y-4" id="signatureSection">
                 <h3 class="text-lg font-bold text-slate-900">Authorization</h3>
-                <p class="text-sm text-slate-500 italic">By signing below, you agree to the selected services and pricing outlined above. Please confirm if Wednesday, Feb 11th works for the landscaping start date if selected.</p>
+                <p class="text-sm text-slate-500 italic no-print">By signing below, you agree to the selected services and pricing outlined above. Please confirm if Wednesday, Feb 11th works for the landscaping start date if selected.</p>
                 
-                <canvas id="signature-pad" class="signature-pad w-full h-48 rounded-xl"></canvas>
+                <div class="relative">
+                    <canvas id="signature-pad" class="signature-pad w-full h-48 rounded-xl"></canvas>
+                    <img id="signature-image" alt="Customer Signature">
+                </div>
                 
-                <div class="flex flex-wrap gap-4">
+                <div class="flex flex-wrap gap-4 no-print">
                     <button id="clear" class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-300 transition-colors">Clear Signature</button>
                     <button id="save" class="px-6 py-2 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-shadow">Save Proposal</button>
                 </div>
@@ -169,6 +185,7 @@
     <script>
         const canvas = document.getElementById('signature-pad');
         const ctx = canvas.getContext('2d');
+        const sigImage = document.getElementById('signature-image');
         const clearBtn = document.getElementById('clear');
         const saveBtn = document.getElementById('save');
         const checkboxes = document.querySelectorAll('input[type="checkbox"]');
@@ -198,6 +215,11 @@
             canvas.width = canvas.offsetWidth * ratio;
             canvas.height = canvas.offsetHeight * ratio;
             ctx.scale(ratio, ratio);
+            
+            // Re-set default stroke styles after resize
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
         }
 
         window.addEventListener('resize', resizeCanvas);
@@ -216,12 +238,8 @@
         function draw(e) {
             if (!drawing) return;
             const rect = canvas.getBoundingClientRect();
-            const x = (e.clientX || e.touches[0].clientX) - rect.left;
-            const y = (e.clientY || e.touches[0].clientY) - rect.top;
-
-            ctx.lineWidth = 2;
-            ctx.lineCap = 'round';
-            ctx.strokeStyle = '#0f172a';
+            const x = ((e.clientX || (e.touches ? e.touches[0].clientX : 0)) - rect.left);
+            const y = ((e.clientY || (e.touches ? e.touches[0].clientY : 0)) - rect.top);
 
             ctx.lineTo(x, y);
             ctx.stroke();
@@ -238,12 +256,18 @@
 
         clearBtn.addEventListener('click', () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
+            sigImage.src = '';
         });
 
         saveBtn.addEventListener('click', () => {
+            // Convert canvas to image for print reliability
+            const dataUrl = canvas.toDataURL('image/png');
+            sigImage.src = dataUrl;
+            
             saveBtn.textContent = "Ready to Print/Save";
             saveBtn.classList.remove('bg-slate-900');
             saveBtn.classList.add('bg-green-600');
+            
             setTimeout(() => {
                 window.print();
             }, 500);
