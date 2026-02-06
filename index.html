@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal - Holland Family Home Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .signature-pad { border: 2px dashed #cbd5e1; background: #fff; touch-action: none; cursor: crosshair; }
+        .option-card { transition: all 0.2s ease; border: 2px solid transparent; }
+        .option-card.selected { border-color: #0f172a; background-color: #ffffff; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        @media print { 
+            .no-print { display: none; }
+            .option-card { border: none !important; background: #f8fafc !important; }
+            .option-card:not(.selected) { display: none; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden border border-slate-200">
+        <!-- Header -->
+        <div class="bg-slate-900 text-white p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tight">Holland Family Home Services, Inc.</h1>
+                    <p class="text-slate-400 mt-1">Quality Craftsmanship & Home Care</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm uppercase tracking-widest text-slate-400 font-semibold">Proposal Date</p>
+                    <p class="text-lg">February 6, 2026</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-8 space-y-8">
+            <!-- Customer Info -->
+            <div class="grid md:grid-cols-2 gap-8 border-b border-slate-100 pb-8">
+                <div>
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Customer Information</h3>
+                    <p class="font-bold text-slate-900">Joseph West</p>
+                    <p class="text-slate-600">98 Old Johnson Rd</p>
+                    <p class="text-slate-600">Murphy, NC 28906</p>
+                </div>
+                <div class="md:text-right">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Contact Details</h3>
+                    <p class="text-slate-600">828-361-8369</p>
+                    <p class="text-slate-600">Zenmasterwest2003@yahoo.com</p>
+                </div>
+            </div>
+
+            <div class="no-print bg-slate-100 p-4 rounded-lg text-sm text-slate-600 flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Please select the services you wish to approve below. The total will update automatically.
+            </div>
+
+            <!-- Project Sections -->
+            <div class="space-y-6">
+                <!-- Landscaping -->
+                <div id="card-landscaping" class="option-card selected bg-slate-50 rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="check-landscaping" data-price="150.00" checked class="no-print h-5 w-5 rounded border-slate-300 text-slate-900 focus:ring-slate-900">
+                                <h2 class="text-xl font-bold text-slate-900">1. Tree & Landscape Services</h2>
+                            </div>
+                            <div class="mt-2 text-xs font-bold text-green-700 uppercase bg-green-100 inline-block px-2 py-1 rounded">Proposed: Feb 11</div>
+                            <ul class="mt-4 space-y-2 text-slate-600 list-disc list-inside text-sm">
+                                <li>Trim Pine branches overhanging the roofline.</li>
+                                <li>Cut down Rose bush.</li>
+                                <li>Remove Purple Azalea.</li>
+                                <li>Remove Honeysuckle bush and vine.</li>
+                                <li><strong>Debris:</strong> Disposed of in the woods adjacent to the property.</li>
+                            </ul>
+                            <p class="mt-4 text-sm">
+                                <a href="https://photos.app.goo.gl/hhUk3YYkKF3QScCw8" target="_blank" class="text-blue-600 hover:underline font-semibold flex items-center gap-1">
+                                    View Reference Photo →
+                                </a>
+                            </p>
+                        </div>
+                        <div class="text-right w-full sm:w-auto">
+                            <span class="text-xl font-bold text-slate-900">$150.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flooring -->
+                <div id="card-flooring" class="option-card selected bg-slate-50 rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="check-flooring" data-price="1697.40" checked class="no-print h-5 w-5 rounded border-slate-300 text-slate-900 focus:ring-slate-900">
+                                <h2 class="text-xl font-bold text-slate-900">2. Flooring Demo & Replacement</h2>
+                            </div>
+                            <div class="mt-4 text-slate-600 space-y-3 text-sm">
+                                <p>Complete demolition of existing flooring and installation of new material for two areas totaling 138 sq. ft. (10'x12' and 3'x6'). Includes 10% waste factor.</p>
+                                <p class="font-semibold text-red-600 uppercase text-xs">
+                                    Clause: estimate does not include subfloor damage repairs. discovered damage will be quoted separately.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="text-right w-full sm:w-auto">
+                            <span class="text-xl font-bold text-slate-900">$1,697.40</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gutters -->
+                <div id="card-gutters" class="option-card selected bg-slate-50 rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3">
+                                <input type="checkbox" id="check-gutters" data-price="553.71" checked class="no-print h-5 w-5 rounded border-slate-300 text-slate-900 focus:ring-slate-900">
+                                <h2 class="text-xl font-bold text-slate-900">3. Aluminum Gutter Guards</h2>
+                            </div>
+                            <p class="mt-2 text-slate-600 text-sm">Supply and installation of 5-inch Gray Aluminum Gutter Guards (62 total linear feet). Price includes materials and labor.</p>
+                            <div class="mt-2 text-xs font-bold text-green-600 uppercase">Includes -$50.00 Gutter Cleaning Credit</div>
+                        </div>
+                        <div class="text-right w-full sm:w-auto">
+                            <span class="text-xl font-bold text-slate-900">$553.71</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grand Total -->
+            <div class="bg-slate-900 text-white p-8 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <p class="text-slate-400 font-semibold uppercase tracking-widest text-sm">Selected Project Total</p>
+                    <p class="text-xs text-slate-500 mt-1">Total based on selected options above.</p>
+                </div>
+                <div class="text-4xl font-bold" id="grand-total">$2,401.11</div>
+            </div>
+
+            <!-- Signature Pad Section -->
+            <div class="space-y-4 no-print" id="signatureSection">
+                <h3 class="text-lg font-bold text-slate-900">Authorization</h3>
+                <p class="text-sm text-slate-500 italic">By signing below, you agree to the selected services and pricing outlined above. Please confirm if Wednesday, Feb 11th works for the landscaping start date if selected.</p>
+                
+                <canvas id="signature-pad" class="signature-pad w-full h-48 rounded-xl"></canvas>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button id="clear" class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-300 transition-colors">Clear Signature</button>
+                    <button id="save" class="px-6 py-2 bg-slate-900 text-white rounded-lg font-semibold hover:bg-slate-800 transition-shadow">Save Proposal</button>
+                </div>
+            </div>
+
+            <!-- Return Instructions -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl no-print">
+                <h4 class="font-bold text-blue-900 mb-2">How to Return This Contract</h4>
+                <ol class="list-decimal list-inside text-sm text-blue-800 space-y-1">
+                    <li>Select the checkboxes for the work you'd like to proceed with.</li>
+                    <li>Sign your name in the box above.</li>
+                    <li>Click <strong>"Save Proposal"</strong> to finalize.</li>
+                    <li>Take a screenshot or use Print-to-PDF and email it to <strong>thehollandseven@gmail.com</strong>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-slate-50 p-6 text-center text-slate-400 text-xs border-t border-slate-100">
+            © 2026 Holland Family Home Services, Inc. | All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('signature-pad');
+        const ctx = canvas.getContext('2d');
+        const clearBtn = document.getElementById('clear');
+        const saveBtn = document.getElementById('save');
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const totalDisplay = document.getElementById('grand-total');
+        let drawing = false;
+
+        // Pricing logic
+        function calculateTotal() {
+            let total = 0;
+            checkboxes.forEach(cb => {
+                const card = document.getElementById('card-' + cb.id.split('-')[1]);
+                if (cb.checked) {
+                    total += parseFloat(cb.getAttribute('data-price'));
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+            totalDisplay.textContent = '$' + total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
+
+        // Signature logic
+        function resizeCanvas() {
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            canvas.width = canvas.offsetWidth * ratio;
+            canvas.height = canvas.offsetHeight * ratio;
+            ctx.scale(ratio, ratio);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function startPosition(e) {
+            drawing = true;
+            draw(e);
+        }
+
+        function endPosition() {
+            drawing = false;
+            ctx.beginPath();
+        }
+
+        function draw(e) {
+            if (!drawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        canvas.addEventListener('mousedown', startPosition);
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startPosition(e); });
+        canvas.addEventListener('mouseup', endPosition);
+        canvas.addEventListener('touchend', endPosition);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e); });
+
+        clearBtn.addEventListener('click', () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+        saveBtn.addEventListener('click', () => {
+            saveBtn.textContent = "Ready to Print/Save";
+            saveBtn.classList.remove('bg-slate-900');
+            saveBtn.classList.add('bg-green-600');
+            setTimeout(() => {
+                window.print();
+            }, 500);
+        });
+
+        // Run initial calculation
+        calculateTotal();
+    </script>
+</body>
+</html>
